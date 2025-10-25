@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نظام الطباعة الذكي المتكامل للتقارير المحاسبية</title>
+
+  <!-- أيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- ملف الأنماط -->
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+  <!-- رأس النظام -->
+  <header class="dashboard-header">
+    <div class="header-inner">
+      <div class="header-logo" id="headerLogo" onclick="document.getElementById('logoUpload').click()">
+        <!-- افتراضي: أيقونة تظهر حتى يتم رفع الشعار -->
+        <i class="fas fa-building"></i>
+        <div class="logo-text">انقر لرفع الشعار (سيغطي الترويسة بالكامل)</div>
+      </div>
+      <div class="header-info">
+        <h1>نظام الطباعة الذكي المتكامل للتقارير المحاسبية</h1>
+        <p>حلول متقدمة للتقارير المالية والمحاسبية مع تقنيات الذكاء الاصطناعي</p>
+      </div>
+    </div>
+    <input type="file" id="logoUpload" accept="image/*" class="no-print" onchange="uploadLogo(this)">
+  </header>
+
+  <!-- منطقة محتوى -->
+  <main class="main-container">
+    <!-- شريط الميزات -->
+    <section class="feature-grid">
+      <article class="feature-card"><div class="feature-icon"><i class="fas fa-magic"></i></div><h3>إنشاء ذكي للتقارير</h3><p>إنشاء تلقائي للتقارير مع تحليل البيانات</p></article>
+      <article class="feature-card"><div class="feature-icon"><i class="fas fa-palette"></i></div><h3>قوالب متقدمة</h3><p>قوالب قابلة للتخصيص</p></article>
+      <article class="feature-card"><div class="feature-icon"><i class="fas fa-chart-bar"></i></div><h3>رسوم بيانية</h3><p>عرض بياني بسيط وتفاعلي</p></article>
+      <article class="feature-card"><div class="feature-icon"><i class="fas fa-cloud-download-alt"></i></div><h3>تصدير متعدد</h3><p>PDF - Excel - Word - طباعة</p></article>
+    </section>
+
+    <!-- إعدادات وتقارير -->
+    <section class="advanced-controls">
+      <div class="control-section">
+        <h4><i class="fas fa-cog"></i> إعدادات التقرير الأساسية</h4>
+        <div class="input-row">
+          <label>نوع التقرير:</label>
+          <select id="reportType" onchange="generateReport()">
+            <option value="income">قائمة الدخل</option>
+            <option value="balance">الميزانية العمومية</option>
+            <option value="cashflow">قائمة التدفق النقدي</option>
+            <option value="trial">ميزان المراجعة</option>
+            <option value="expenses">تقرير المصروفات</option>
+            <option value="budget">الموازنة التخطيطية</option>
+            <option value="comparison">تقرير مقارن</option>
+          </select>
+        </div>
+
+        <div class="input-row">
+          <label>اسم الشركة:</label>
+          <input type="text" id="companyName" placeholder="اسم الشركة" value="شركة الحلول المحاسبية المتقدمة">
+        </div>
+
+        <div class="input-row">
+          <label>الفترة من:</label>
+          <input type="date" id="fromDate" value="2024-01-01">
+          <label>إلى:</label>
+          <input type="date" id="toDate" value="2024-12-31">
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h4><i class="fas fa-paint-brush"></i> التخصيص</h4>
+        <div class="input-row">
+          <label>القالب:</label>
+          <select id="templateSelect" onchange="applyTemplate(this.value)">
+            <option value="classic">الكلاسيكي</option>
+            <option value="modern">العصري</option>
+            <option value="minimal">البسيط</option>
+            <option value="elegant">الأنيق</option>
+            <option value="corporate">المؤسسي</option>
+          </select>
+        </div>
+
+        <div class="input-row">
+          <label>اللون الأساسي:</label>
+          <input type="color" id="primaryColor" value="#3498db" onchange="changeColor(this.value)">
+          <label>حجم الخط:</label>
+          <select id="fontSize" onchange="changeFontSize()">
+            <option value="small">صغير</option>
+            <option value="medium" selected>متوسط</option>
+            <option value="large">كبير</option>
+            <option value="xlarge">كبير جداً</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="control-section">
+        <h4><i class="fas fa-download"></i> التصدير والطباعة</h4>
+        <div class="export-options">
+          <button class="export-btn pdf" onclick="exportToPDF(event)"><i class="fas fa-file-pdf"></i> تصدير PDF</button>
+          <button class="export-btn excel" onclick="exportToExcel(event)"><i class="fas fa-file-excel"></i> Excel</button>
+          <button class="export-btn word" onclick="exportToWord(event)"><i class="fas fa-file-word"></i> Word</button>
+          <button class="export-btn print" onclick="printReport(event)"><i class="fas fa-print"></i> طباعة</button>
+        </div>
+
+        <div id="progressIndicator" class="progress-indicator" aria-hidden="true">
+          <div id="progressBar" class="progress-bar" style="width:0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- معاينة التقرير -->
+    <section class="preview-area">
+      <div class="preview-controls">
+        <div class="zoom-controls">
+          <button onclick="zoomOut()"><i class="fas fa-search-minus"></i></button>
+          <span id="zoomLevel">100%</span>
+          <button onclick="zoomIn()"><i class="fas fa-search-plus"></i></button>
+          <button onclick="fitToWidth()"><i class="fas fa-arrows-alt-h"></i></button>
+          <button onclick="resetZoom()"><i class="fas fa-expand-arrows-alt"></i></button>
+        </div>
+
+        <div class="report-tabs">
+          <button class="tab-button active" onclick="showTab('preview', event)"><i class="fas fa-eye"></i> معاينة</button>
+          <button class="tab-button" onclick="showTab('data', event)"><i class="fas fa-table"></i> البيانات</button>
+          <button class="tab-button" onclick="showTab('analytics', event)"><i class="fas fa-chart-pie"></i> التحليلات</button>
+          <button class="tab-button" onclick="showTab('settings', event)"><i class="fas fa-cog"></i> الإعدادات</button>
+        </div>
+      </div>
+
+      <div id="reportContainer" class="report-container">
+        <div id="reportPage" class="report-page">
+          <!-- رأس التقرير داخل الصفحة (الشعار ممتد) -->
+          <div class="report-header">
+            <div class="company-logo" id="companyLogoArea" title="انقر لرفع الشعار"></div>
+            <div class="company-info">
+              <h2 id="companyNameDisplay">شركة الحلول المحاسبية المتقدمة</h2>
+              <p id="companyContacts"><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+            </div>
+          </div>
+
+          <div class="report-title" id="reportTitle">قائمة الدخل للفترة من 2024/01/01 إلى 2024/12/31</div>
+
+          <table class="data-table data-table-enhanced" id="dataTable">
+            <thead>
+              <tr>
+                <th style="width:50%;">البيان</th>
+                <th style="width:20%;">العام الحالي</th>
+                <th style="width:20%;">العام السابق</th>
+                <th style="width:10%;">التغير %</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+
+          <div id="chartContainer" class="interactive-chart"></div>
+
+          <div class="report-footer">
+            <div class="signature-section"></div>
+            <div class="signature-section"></div>
+            <div class="signature-section"></div>
+
+            <div class="report-meta">
+              <p><strong>تاريخ الإصدار:</strong> <span id="reportDate"></span></p>
+              <p><strong>وقت الإنشاء:</strong> <span id="reportTime"></span></p>
+              <p>تم إنشاء هذا التقرير بواسطة <strong>نظام الطباعة الذكي المتكامل</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- مساعد ذكي قابل للفتح -->
+  <button class="ai-toggle no-print" onclick="toggleAIAssistant()"><i class="fas fa-robot"></i></button>
+  <aside id="aiAssistant" class="ai-assistant">
+    <div class="ai-header">
+      <div><i class="fas fa-robot"></i> <strong>المساعد الذكي</strong></div>
+      <button onclick="toggleAIAssistant()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="aiChat" class="ai-chat">
+      <div class="ai-msg"><strong>المساعد:</strong> مرحباً! كيف أستطيع مساعدتك في التقرير؟</div>
+    </div>
+    <div class="ai-input"><input type="text" placeholder="اكتب سؤالك..." /></div>
+  </aside>
+
+  <!-- ملف السكربت -->
+  <script src="script.js"></script>
+</body>
+</html>

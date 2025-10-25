@@ -1,0 +1,148 @@
+/* ---------- متغيرات عامة ---------- */
+:root{
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --light-bg: #f8f9fa;
+  --text-color: #2c3e50;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(0,0,0,0.08);
+  --font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+/* ---------- قواعد عامة ---------- */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--font-family);
+  color:var(--text-color);
+  background: #f4f6f8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ---------- رأس النظام (الشعار ممتد) ---------- */
+.dashboard-header{
+  background: linear-gradient(135deg,var(--primary-color), #764ba2);
+  color:#fff;
+  padding: 14px;
+}
+.header-inner{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  justify-content:space-between;
+}
+.header-logo{
+  width: 260px;
+  height:70px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  cursor:pointer;
+  overflow:hidden;
+}
+.header-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.header-logo i{font-size:1.8em}
+.logo-text{font-size:0.75em;opacity:0.9}
+.header-info{text-align:left}
+.header-info h1{margin:0;font-size:1.1rem}
+.header-info p{margin:4px 0 0 0;font-size:0.9rem;opacity:0.95}
+
+/* ---------- شبكة المحتوى ---------- */
+.main-container{max-width:1200px;margin:20px auto;padding:0 16px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
+.feature-card{background:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);text-align:right}
+.feature-icon{font-size:28px;color:var(--primary-color);margin-bottom:8px}
+
+/* ---------- إعدادات التقرير ---------- */
+.advanced-controls{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:18px}
+.control-section{margin-bottom:12px}
+.input-row{display:flex;gap:12px;align-items:center;margin:8px 0}
+.input-row label{min-width:120px;font-weight:600}
+.input-row input[type="text"], .input-row select, .input-row input[type="date"]{
+  padding:8px;border-radius:8px;border:1px solid #e6e9ee;background:white;flex:1
+}
+
+/* ---------- أزرار التصدير ---------- */
+.export-options{display:flex;gap:8px;flex-wrap:wrap}
+.export-btn{border:none;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;color:#fff}
+.export-btn.pdf{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+.export-btn.excel{background:linear-gradient(135deg,#27ae60,#229954)}
+.export-btn.word{background:linear-gradient(135deg,#3498db,#2980b9)}
+.export-btn.print{background:linear-gradient(135deg,#34495e,#2c3e50)}
+
+/* ---------- مؤشر التقدم ---------- */
+.progress-indicator{width:100%;height:8px;background:#eef2f6;border-radius:6px;margin-top:12px;overflow:hidden;display:none}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary-color),#2ecc71);transition:width 0.25s}
+
+/* ---------- معاينة التقرير ---------- */
+.preview-area{margin-top:18px}
+.preview-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}
+.zoom-controls{display:flex;gap:8px;align-items:center}
+.zoom-controls button{padding:8px;border-radius:6px;border:1px solid #e6e9ee;background:white;cursor:pointer}
+.report-tabs{display:flex;gap:6px}
+.tab-button{padding:8px 10px;border-radius:8px;border:1px solid #e6e9ee;background:white;cursor:pointer}
+.tab-button.active{background:var(--primary-color);color:#fff;border-color:var(--primary-color)}
+
+/* ---------- الصفحة الفعلية للتقرير ---------- */
+.report-container{background:transparent;padding:10px;display:flex;justify-content:center}
+.report-page{
+  width:210mm;
+  min-height:297mm;
+  background:#fff;
+  border-radius:8px;
+  padding:12mm;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  position:relative;
+  transform-origin:top right;
+}
+
+/* رأس التقرير داخل الصفحة */
+.report-header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.company-logo{flex:0 0 35%;height:80px;border-radius:6px;background:#f1f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.company-logo img{width:100%;height:100%;object-fit:cover}
+.company-info{flex:1;text-align:right}
+.company-info h2{margin:0}
+
+/* عنوان التقرير */
+.report-title{background:linear-gradient(45deg,var(--primary-color),#764ba2);color:#fff;padding:10px;border-radius:8px;margin-bottom:12px}
+
+/* جدول البيانات */
+.data-table{width:100%;border-collapse:collapse;margin-top:10px}
+.data-table th, .data-table td{padding:10px;border-bottom:1px solid #f0f0f0;text-align:right}
+.data-table th{background:#fbfcfd;font-weight:700}
+.total-row td{font-weight:800;background:linear-gradient(90deg,#f0fff6,#eafaf0)}
+
+/* رسومات صغيرة */
+.interactive-chart{margin-top:14px;padding:12px;border-radius:8px;background:#fff;box-shadow:var(--shadow);}
+
+/* تذييل التقرير */
+.report-footer{margin-top:20px;border-top:1px solid #f0f0f0;padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.signature-section{display:flex;gap:12px;align-items:center}
+.signature-section::before{content:"";flex:1;height:1px;background:#ddd}
+
+/* مساعدة الذكاء الاصطناعي */
+.ai-toggle{position:fixed;left:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary-color),#764ba2);color:#fff;border:none;box-shadow:0 6px 18px rgba(0,0,0,0.18);cursor:pointer}
+.ai-assistant{position:fixed;left:20px;bottom:96px;width:320px;background:#fff;border-radius:12px;box-shadow:var(--shadow);display:none;overflow:hidden;z-index:1000}
+.ai-assistant.show{display:block}
+.ai-header{background:linear-gradient(135deg,var(--primary-color),#764ba2);color:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.ai-chat{padding:12px;max-height:240px;overflow:auto}
+.ai-input{padding:10px;border-top:1px solid #f0f0f0}
+
+/* استجابة */
+@media (max-width:900px){
+  .header-inner{flex-direction:column;align-items:flex-start}
+  .report-page{width:100%;padding:10px}
+  .company-logo{height:60px}
+}
+@media print{
+  .no-print{display:none!important}
+  body{background:#fff}
+  .report-page{box-shadow:none;border-radius:0;margin:0;padding:8mm}
+  .dashboard-header, .feature-grid, .advanced-controls, .preview-controls, .ai-toggle, .ai-assistant{display:none}
+  .data-table th{background:var(--primary-color);color:#fff}
+}
+
